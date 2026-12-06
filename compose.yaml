@@ -1,7 +1,7 @@
 services:
   basalt:
     build: .
-    image: basalt:0.6.2
+    image: basalt:0.7.0
     restart: unless-stopped
     gpus: all
     ports:

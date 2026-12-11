@@ -42,17 +42,17 @@ A daily workflow follows upstream releases: when a new one appears it bumps
 `ghcr.io/netdex/basalt-docker:<version>` and `:latest`.
 
 ```sh
-docker pull ghcr.io/netdex/basalt-docker:0.7.2
+docker pull ghcr.io/netdex/basalt-docker:0.7.3
 ```
 
 To use it from `compose.yaml`, replace `build: .` and `image:` with
-`image: ghcr.io/netdex/basalt-docker:0.7.2`.
+`image: ghcr.io/netdex/basalt-docker:0.7.3`.
 
 ## Build arguments
 
 | Argument       | Default  | Meaning                                       |
 | -------------- | -------- | --------------------------------------------- |
-| `BASALT_REF`   | `v0.7.2` | Upstream release tag to build (`vX.Y.Z`)      |
+| `BASALT_REF`   | `v0.7.3` | Upstream release tag to build (`vX.Y.Z`)      |
 | `BASALT_MODELS` | `all`   | Models to build: `all`, or a `;`-separated list of architecture ids |
 | `CUDA_VERSION` | `13.4.3` | `nvidia/cuda` base image version              |
 
@@ -87,7 +87,7 @@ without a key and warns that it is open to the network.
 Arguments after the image name are passed through to `basalt serve`:
 
 ```sh
-docker run --gpus all ... basalt:0.7.2 --port 9000
+docker run --gpus all ... basalt:0.7.3 --port 9000
 ```
 
 The config format is documented upstream in

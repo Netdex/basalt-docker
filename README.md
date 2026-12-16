@@ -7,7 +7,10 @@ Anthropic-compatible server.
 
 The image builds Basalt from a release tag, with every model it supports, and
 ships the same file set as the upstream `linux-x64` release, on the CUDA
-runtime base.
+runtime base. The server's Python environment is installed from the
+release's `uv.lock` with `uv sync --locked` (since 0.8.0; earlier releases
+had a `requirements.txt`), and the FFmpeg libraries Basalt loads for video
+input are included.
 
 ## Requirements
 

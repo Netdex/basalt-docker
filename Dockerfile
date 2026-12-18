@@ -2,9 +2,9 @@
 ARG CUDA_VERSION=13.4.3
 
 FROM nvidia/cuda:${CUDA_VERSION}-devel-ubuntu24.04 AS build
-ARG BASALT_REF=v0.8.0
+ARG BASALT_REF=v0.9.0
 ARG BASALT_MODELS=all
-# Basalt 0.8.0 needs GCC 13 or newer (Ubuntu 24.04's g++ is 13).
+# Basalt 0.9.0 needs GCC 13 or newer (Ubuntu 24.04's g++ is 13).
 RUN apt-get update \
  && apt-get install -y --no-install-recommends ca-certificates cmake g++ make git python3 \
  && rm -rf /var/lib/apt/lists/*
@@ -20,7 +20,7 @@ ENV UV_PYTHON=/usr/bin/python3 \
     UV_NO_CACHE=1
 RUN cmake -S . -B build -DCMAKE_BUILD_TYPE=Release "-DBASALT_MODELS=${BASALT_MODELS}" \
  && cmake --build build -j"$(nproc)"
-# A release archive's tree, then its venv: since 0.8.0 pyproject.toml and
+# A release archive's tree, then its venv: since 0.9.0 pyproject.toml and
 # uv.lock replace requirements.txt, and `uv sync --locked` installs them. The
 # venv names /opt/basalt absolutely, so the final stage keeps that path.
 RUN python3 tools/package_release.py --tag "${BASALT_REF}" --platform linux-x64 --out /dist \
@@ -31,7 +31,7 @@ RUN python3 tools/package_release.py --tag "${BASALT_REF}" --platform linux-x64 
 
 FROM nvidia/cuda:${CUDA_VERSION}-runtime-ubuntu24.04
 # The base carries cuBLAS, the one CUDA library the engine loads (the CUDA
-# runtime is linked in since 0.8.0). python3 is what the venv's python points
+# runtime is linked in since 0.9.0). python3 is what the venv's python points
 # at; the FFmpeg libraries are loaded at run time for video input.
 RUN apt-get update \
  && apt-get install -y --no-install-recommends \

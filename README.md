@@ -8,7 +8,7 @@ Anthropic-compatible server.
 The image builds Basalt from a release tag, with every model it supports, and
 ships the same file set as the upstream `linux-x64` release, on the CUDA
 runtime base. The server's Python environment is installed from the
-release's `uv.lock` with `uv sync --locked` (since 0.9.0; earlier releases
+release's `uv.lock` with `uv sync --locked` (since 0.10.0; earlier releases
 had a `requirements.txt`), and the FFmpeg libraries Basalt loads for video
 input are included.
 
@@ -45,17 +45,17 @@ A daily workflow follows upstream releases: when a new one appears it bumps
 `ghcr.io/netdex/basalt-docker:<version>` and `:latest`.
 
 ```sh
-docker pull ghcr.io/netdex/basalt-docker:0.9.0
+docker pull ghcr.io/netdex/basalt-docker:0.10.0
 ```
 
 To use it from `compose.yaml`, replace `build: .` and `image:` with
-`image: ghcr.io/netdex/basalt-docker:0.9.0`.
+`image: ghcr.io/netdex/basalt-docker:0.10.0`.
 
 ## Build arguments
 
 | Argument       | Default  | Meaning                                       |
 | -------------- | -------- | --------------------------------------------- |
-| `BASALT_REF`   | `v0.9.0` | Upstream release tag to build (`vX.Y.Z`)      |
+| `BASALT_REF`   | `v0.10.0` | Upstream release tag to build (`vX.Y.Z`)      |
 | `BASALT_MODELS` | `all`   | Models to build: `all`, or a `;`-separated list of architecture ids |
 | `CUDA_VERSION` | `13.4.3` | `nvidia/cuda` base image version              |
 
@@ -90,7 +90,7 @@ without a key and warns that it is open to the network.
 Arguments after the image name are passed through to `basalt serve`:
 
 ```sh
-docker run --gpus all ... basalt:0.9.0 --port 9000
+docker run --gpus all ... basalt:0.10.0 --port 9000
 ```
 
 The config format is documented upstream in
